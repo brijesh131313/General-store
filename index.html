@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Store Inventory Scanner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#4f46e5',
+                        'primary-hover': '#4338ca',
+                        'secondary': '#111827',
+                        'background': '#030712',
+                        'card': '#1f2937',
+                        'text-primary': '#f9fafb',
+                        'text-secondary': '#d1d5db',
+                        'border': '#374151',
+                    },
+                    keyframes: {
+                        'fade-in': {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        'scale-in': {
+                            '0%': { opacity: '0', transform: 'scale(0.95)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        },
+                        'fade-in-out': {
+                            '0%, 100%': { opacity: '0', transform: 'translateY(20px)' },
+                            '10%, 90%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        'scan-line': {
+                            '0%': { top: '0%', opacity: '0.5' },
+                            '50%': { top: 'calc(100% - 2px)', opacity: '1' },
+                            '100%': { top: '0%', opacity: '0.5' },
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fade-in 0.2s ease-out forwards',
+                        'scale-in': 'scale-in 0.2s ease-out forwards',
+                        'fade-in-out': 'fade-in-out 3s ease-in-out forwards',
+                        'scan-line': 'scan-line 2.5s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.21.0",
+    "@zxing/library": "https://aistudiocdn.com/@zxing/library@^0.21.3"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-background text-text-primary">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
